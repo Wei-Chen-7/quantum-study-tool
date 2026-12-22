@@ -100,6 +100,11 @@ Content references a plot by string id only — the React/Plotly code lives in
 field. Unknown ids degrade to a small inline notice (and the content check flags
 them).
 
+In a plot component, import `Plot` from `src/viz/Plot.tsx` rather than from
+`react-plotly.js`. The app ships Plotly's small "basic" build, which covers line,
+scatter, bar and pie charts; that file explains how to switch builds if a plot
+needs another chart type.
+
 ## Checklist before committing
 
 - [ ] `npm run check:content` passes (run automatically by `npm run build`).

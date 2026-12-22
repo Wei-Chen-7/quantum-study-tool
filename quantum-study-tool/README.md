@@ -8,7 +8,7 @@ See [`PLAN.md`](./PLAN.md) for the architecture and the phased roadmap.
 
 ## Run it
 
-You need **Node.js 18+** installed (https://nodejs.org).
+You need **Node.js 20+** installed (https://nodejs.org).
 
 ```bash
 npm install      # one time: download dependencies

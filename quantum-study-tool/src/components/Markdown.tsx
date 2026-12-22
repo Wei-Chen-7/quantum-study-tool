@@ -1,6 +1,6 @@
 import ReactMarkdown from 'react-markdown';
 import type { Components } from 'react-markdown';
-import { isValidElement, type ReactNode } from 'react';
+import { isValidElement, memo, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
@@ -72,7 +72,9 @@ const components: Components = {
   },
 };
 
-export default function Markdown({ children }: { children: string }) {
+// memo: typesetting is slow, so don't redo it when only the surrounding page
+// changes (marking a problem solved, bookmarking, showing a solution).
+export default memo(function Markdown({ children }: { children: string }) {
   return (
     <div className="markdown">
       <ReactMarkdown
@@ -84,4 +86,4 @@ export default function Markdown({ children }: { children: string }) {
       </ReactMarkdown>
     </div>
   );
-}
+});
